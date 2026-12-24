@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": "prime-spiral",
+  "services": {
+    "render": {
+      "image": "docker.io/manimcommunity/manim:v0.22.1",
+      "user": "0",
+      "entrypoint": ["sh", "/src/render.sh"],
+      "mounts": [
+        { "bind": ".", "at": "/src", "read_only": true },
+        { "volume": "out", "at": "/out" }
+      ],
+      "expose": { "host": 8010, "container": 8080 },
+      "health": {
+        "shell": "python -c 'import urllib.request; urllib.request.urlopen(\"http://localhost:8080\")'",
+        "interval": "10s"
+      }
+    }
+  },
+  "volumes": { "out": {} }
+}

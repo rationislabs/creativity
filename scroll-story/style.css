@@ -1,0 +1,81 @@
+:root {
+  --ink: #000;
+  --paper: #f3f4f0;
+  --red: #d4121f;
+}
+
+* { margin: 0; box-sizing: border-box; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  /* one Mincho family for both scripts */
+  font-family: "Noto Serif CJK JP", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  font-weight: 900;
+}
+
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; }
+
+.scene { height: 230vh; }
+
+.words {
+  position: fixed;
+  left: 6vw;
+  top: 12vh;
+  display: flex;
+  gap: clamp(1rem, 2.4vw, 2.5rem);
+  align-items: flex-start;
+  font-size: clamp(1.7rem, 4.1vw, 4.4rem);
+  line-height: 1.12;
+  filter: url(#rough);
+  pointer-events: none;
+}
+
+.scene:not(:first-child) .words { opacity: 0; }  /* story.js fades them in */
+.paper .words { color: var(--paper); }
+.words > :last-child { max-width: 8.5em; text-wrap: balance; }
+
+.original { writing-mode: vertical-rl; white-space: nowrap; font-size: 0.62em; line-height: 1; }
+.title .original { font-size: 2.6em; }
+.title h1 { font-size: 1.15em; font-weight: inherit; max-width: 6em; }
+.title .note { font-size: max(1.05rem, 0.36em); margin-top: 1.2em; line-height: 1.4; }
+
+footer {
+  position: relative;  /* covers the fixed stage */
+  background: var(--paper);
+  padding: 14vh 6vw;
+}
+
+h2 { font-size: clamp(2rem, 4.6vw, 4.4rem); line-height: 1.1; font-weight: inherit; }
+.about { margin: 1rem 0 4rem; max-width: 34em; font-size: 1.15rem; line-height: 1.6; font-weight: 500; }
+
+.scroll {
+  writing-mode: vertical-rl;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 2.2rem 1.5rem;
+  background: var(--red);
+  color: var(--paper);
+  font-size: clamp(1rem, 1.45vw, 1.5rem);
+  line-height: 2.1;
+  white-space: nowrap;
+}
+.scroll:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+
+ol {
+  columns: 19rem auto;
+  column-gap: 4rem;
+  margin-top: 4rem;
+  padding-left: 2.2rem;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+li { break-inside: avoid; padding: 0 0 1.1rem 0.4rem; }
+li::marker { color: var(--red); font-weight: 900; }
+
+@media (max-aspect-ratio: 1/1) {
+  .words { top: 7vh; font-size: clamp(1.6rem, 7.4vw, 4rem); }
+  .original { font-size: 0.5em; }
+  .title .original { font-size: 2.1em; }
+}

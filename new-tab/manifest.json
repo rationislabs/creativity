@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "ASCII animals new tab",
+  "version": "1.0",
+  "description": "A quiet new tab page with animals drawn in characters, a clock and a line from Musashi.",
+  "chrome_url_overrides": { "newtab": "newtab.html" },
+  "permissions": ["search"]
+}

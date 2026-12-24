@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duel at Ganryūjima: six equations</title>
+<link rel="stylesheet" href="style.css">
+<script src="music.js" defer></script>
+<script src="page.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Duel at Ganryūjima</h1>
+  <p class="lede">A boss fight in six equations. Each line is a formula of time; the graph is the
+    sound. The part of a formula you hear lights up. Change any formula and play again.</p>
+  <div class="controls">
+    <button id="play" type="button">Play</button>
+    <button id="save" type="button">Save as WAV</button>
+    <span id="status" aria-live="polite"></span>
+  </div>
+</header>
+<main id="tracks"></main>
+<footer>
+  <p><i>x</i> counts beats from the start, <i>b</i> is the beat number, <i>p</i> runs from 0 to 1
+    within each beat and <i>s</i> counts seconds since the beat. Note tracks read the result as
+    steps of a minor scale: 0 is D, 7 is the D above.</p>
+  <p class="quote">“On the Way I do not shrink from death.” Miyamoto Musashi, 1645</p>
+</footer>
+</body>
+</html>

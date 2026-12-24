@@ -1,0 +1,56 @@
+:root {
+  --ground: #0e1320;
+  --line: #1c2436;
+  --text: #e9e4d6;
+  --quiet: #8e98ad;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background-color: var(--ground);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--text);
+  font-family: "Noto Serif", Georgia, serif;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+header, footer { max-width: 46rem; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; line-height: 1.05; }
+.lede { margin: 1rem 0 1.6rem; font-size: 1.1rem; line-height: 1.55; color: var(--quiet); }
+
+.controls { display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; }
+button {
+  font: inherit; font-size: 1.05rem; padding: 0.55em 1.3em; cursor: pointer;
+  background: var(--text); color: var(--ground); border: 0; border-radius: 3px;
+}
+button + button { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #ffc94d; outline-offset: 3px; }
+#status { color: var(--quiet); }
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr));
+  gap: 1.4rem;
+  margin: 2.5rem 0;
+}
+
+.track { background: rgb(14 19 32 / 0.85); padding: 1.1rem 1.2rem 1rem; border-top: 3px solid var(--colour); }
+.track h2 { font-size: 1rem; font-weight: 400; color: var(--quiet); display: flex; justify-content: space-between; }
+.formula { font-style: italic; font-size: clamp(1.05rem, 1.7vw, 1.3rem); margin: 0.5rem 0 0.8rem; min-height: 1.6em; word-break: break-word; }
+.formula span { color: var(--colour); transition: opacity 0.08s; }
+.playing .formula span { opacity: 0.35; }
+.track.on .formula span { opacity: calc(0.35 + 0.65 * var(--light, 0)); text-shadow: 0 0 calc(14px * var(--light, 0)) var(--colour); }
+canvas { display: block; width: 100%; height: 96px; }
+details { margin-top: 0.6rem; color: var(--quiet); }
+summary { cursor: pointer; width: fit-content; }
+input {
+  width: 100%; margin-top: 0.5rem; padding: 0.45em 0.6em; font: 1rem ui-monospace, "DejaVu Sans Mono", monospace;
+  background: #070a12; color: var(--text); border: 1px solid var(--line);
+}
+input[aria-invalid="true"] { border-color: #ff5a4e; }
+.error { color: #ff8a80; margin-top: 0.4rem; min-height: 1.2em; font-size: 0.95rem; }
+
+footer p { color: var(--quiet); line-height: 1.6; }
+.quote { margin-top: 1rem; color: var(--text); font-style: italic; }

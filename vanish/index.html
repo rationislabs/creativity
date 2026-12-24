@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanish</title>
+<link rel="stylesheet" href="style.css">
+<script src="vanish.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>Vanish</h1>
+  <p class="lede">Your camera learns the empty room, then paints it over you. Walk around and you leave shadows behind.</p>
+  <div class="stage">
+    <canvas id="out" aria-label="Your camera, with you removed"></canvas>
+    <p id="status" role="status">Your camera stays on this computer: nothing is sent anywhere.</p>
+  </div>
+  <div class="controls">
+    <button id="start" type="button">Start camera</button>
+    <button id="room" type="button" disabled>Retake the empty room</button>
+    <label>Clones
+      <select id="clones">
+        <option value="shadows">shadows</option>
+        <option value="copies">copies of you</option>
+        <option value="none">none</option>
+      </select>
+    </label>
+    <label>Sensitivity <input id="sensitivity" type="range" min="6" max="60" value="22"></label>
+  </div>
+  <p class="hint">Works best with the camera still and the light steady. If parts of the room vanish too, lower the sensitivity; if parts of you stay, raise it.</p>
+</main>
+<video id="camera" playsinline muted hidden></video>
+</body>
+</html>

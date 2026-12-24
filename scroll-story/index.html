@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The way of walking alone</title>
+<meta name="description" content="An ink story moved by scrolling, with lines from Miyamoto Musashi's Dokkodo (1645).">
+<link rel="stylesheet" href="style.css">
+<script src="story.js" defer></script>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<main>
+  <!-- one section per scene in story.js, in the same order -->
+  <section class="scene paper">
+    <div class="words title">
+      <p class="original" lang="ja">獨行道</p>
+      <div><h1>The way of walking alone</h1><p class="note">Scroll to walk with Miyamoto Musashi.</p></div>
+    </div>
+  </section>
+  <section class="scene"><div class="words">
+    <p class="original" lang="ja">世々の道をそむく事なし</p>
+    <p>I do not turn from the way of the ages.</p>
+  </div></section>
+  <section class="scene"><div class="words">
+    <p class="original" lang="ja">いつれの道にもわかれをかなします</p>
+    <p>On no road do I grieve at parting.</p>
+  </div></section>
+  <section class="scene paper"><div class="words">
+    <p class="original" lang="ja">一生の間よくしん思わす</p>
+    <p>All my life I keep clear of greed.</p>
+  </div></section>
+  <section class="scene paper"><div class="words">
+    <p class="original" lang="ja">道におゐては死をいとわず思ふ</p>
+    <p>On the Way I do not shrink from death.</p>
+  </div></section>
+  <section class="scene"><div class="words">
+    <p class="original" lang="ja">身を捨ても名利はすてす</p>
+    <p>I may give up my life but never my honor.</p>
+  </div></section>
+  <section class="scene paper"><div class="words">
+    <p class="original" lang="ja">老身に財寳所領もちゆる心なし</p>
+    <p>In old age I want no treasure and no land.</p>
+  </div></section>
+  <section class="scene"><div class="words">
+    <p class="original" lang="ja">常に兵法の道をはなれす</p>
+    <p>I never leave the way of strategy.</p>
+  </div></section>
+</main>
+
+<footer>
+  <h2>All 21 lines</h2>
+  <p class="about">Musashi wrote them in 1645, a week before he died. He called them
+    <i lang="ja-Latn">Dokkōdō</i>, the way of walking alone.</p>
+  <div class="scroll" lang="ja" tabindex="0" role="region" aria-label="The original text, read from right to left">
+    <p>世々の道をそむく事なし</p><p>身にたのしみをたくます</p><p>よろすに依枯の心なし</p>
+    <p>身をあさく思世をふかく思ふ</p><p>一生の間よくしん思わす</p><p>我事におゐて後悔をせす</p>
+    <p>善惡に他をねたむ心なし</p><p>いつれの道にもわかれをかなします</p><p>自他共にうらみかこつ心なし</p>
+    <p>れんほの道思ひよるこゝろなし</p><p>物毎にすきこのむ事なし</p><p>私宅におゐてのそむ心なし</p>
+    <p>身ひとつに美食をこのます</p><p>末々代物なる古き道具を所持せす</p><p>わか身にいたり物いみする事なし</p>
+    <p>兵具は格別よの道具たしなます</p><p>道におゐては死をいとわず思ふ</p><p>老身に財寳所領もちゆる心なし</p>
+    <p>佛神は貴し佛神をたのます</p><p>身を捨ても名利はすてす</p><p>常に兵法の道をはなれす</p>
+  </div>
+  <ol>
+    <li>I do not turn from the way of the ages.</li>
+    <li>I do not scheme for my own pleasure.</li>
+    <li>I show no partiality in anything.</li>
+    <li>I think lightly of myself and deeply of the world.</li>
+    <li>All my life I keep clear of greed.</li>
+    <li>I do not regret what I have done.</li>
+    <li>In good or ill I envy no one.</li>
+    <li>On no road do I grieve at parting.</li>
+    <li>I hold no grudge and make no complaint, for myself or for others.</li>
+    <li>I give no thought to the path of longing.</li>
+    <li>I have no favorites among things.</li>
+    <li>I ask nothing of the house I live in.</li>
+    <li>I seek no fine food for this one body.</li>
+    <li>I keep no old treasures to pass down.</li>
+    <li>I follow no taboos for my own sake.</li>
+    <li>Beyond the tools of war I collect none.</li>
+    <li>On the Way I do not shrink from death.</li>
+    <li>In old age I want no treasure and no land.</li>
+    <li>I honor the gods and buddhas and do not lean on them.</li>
+    <li>I may give up my life but never my honor.</li>
+    <li>I never leave the way of strategy.</li>
+  </ol>
+</footer>
+
+<!-- rough edges for the large letters, like a woodcut -->
+<svg width="0" height="0" aria-hidden="true"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4"/>
+  <feDisplacementMap in="SourceGraphic" scale="5"/>
+</filter></svg>
+</body>
+</html>
